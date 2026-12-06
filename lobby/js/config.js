@@ -11,12 +11,13 @@ window.LOBBY_CONFIG = {
        Las rutas son relativas al index.html de la raíz del sitio.
        El espacio de "survival mamuts" va como %20 para que funcione en cualquier servidor. */
     {
-      id: "mamuts4ever",
-      title: "Mamuts4ever",
+      id: "simulador-manejo",
+      title: "Simulador de Manejo",
       subtitle: "Jugar ahora",
-      icon: "🦣",
-      url: "games/mamuts4ever/index.html",
-      color: "#9b8cff"
+      icon: "🚗",
+      image: "lobby/img/simulador-manejo.jpg", // logo dentro del círculo del cuadro (opcional)
+      url: "games/Simulador%20de%20Manejo%20City/index.html",
+      color: "#8fd14f"
     },
     {
       id: "survival-mamuts",
