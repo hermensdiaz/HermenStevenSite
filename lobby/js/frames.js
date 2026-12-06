@@ -145,7 +145,7 @@ Lobby.buildFrames = function (scene, M, S, sections) {
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#000";
     ctx.font = "170px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
-    ctx.fillText(sec.icon || "★", w / 2, h * 0.37);
+    if (!sec.image) ctx.fillText(sec.icon || "★", w / 2, h * 0.37);
 
     // título: se achica si es muy largo
     ctx.fillStyle = "#ffffff";
@@ -169,6 +169,26 @@ Lobby.buildFrames = function (scene, M, S, sections) {
       ctx.fillText(sec.subtitle, w / 2, h * 0.86 + 2);
     }
     tex.update();
+
+    // logo opcional: se dibuja recortado en el círculo cuando termina de cargar
+    if (sec.image) {
+      const img = new Image();
+      img.onload = () => {
+        const r = 140;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(w / 2, h * 0.36, r, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(img, w / 2 - r, h * 0.36 - r, r * 2, r * 2);
+        ctx.restore();
+        tex.update();
+      };
+      img.onerror = () => {
+        ctx.fillStyle = "#000";
+        ctx.font = "170px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+        ctx.fillText(sec.icon || "★", w / 2, h * 0.37);
+        tex.update();
+      };
+      img.src = sec.image;
+    }
   }
 
   function pill(ctx, x, y, w, h, r) {

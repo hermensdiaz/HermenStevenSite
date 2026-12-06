@@ -38,6 +38,9 @@ En `js/config.js`, cada objeto es un cuadro:
   icon: "🎮", url: "videojuegos.html", color: "#6c3fc9", newTab: false }
 ```
 
+Opcional: `image: "lobby/img/mi-logo.jpg"` muestra esa imagen dentro del círculo
+del cuadro en lugar del emoji (el emoji se sigue usando en el menú y el tooltip).
+
 Con más de 6 secciones se ponen 2 (o más) cuadros por bahía automáticamente.
 
 ## Controles
